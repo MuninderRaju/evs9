@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET EVS Mock Test - Part 9 (Bilingual)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff0f5; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #d81b60, #f06292); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #f8bbd0; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f48fb1; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #d81b60; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #fff0f5; border-color: #d81b60; }
+        #submit-btn { width: 100%; padding: 15px; background: #d81b60; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #d81b60; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-1: EVS Grand Test - Part 9</h1>
+        <p>మానవ శరీరం - అవయవ వ్యవస్థలు | Human Body - Organ Systems</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #880e4f; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #d81b60;">Biology & Health Test Completed!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "మన శరీరంలో ఆహారం జీర్ణమయ్యే ప్రక్రియ ఎక్కడ మొదలవుతుంది? | Where does the process of digestion start in our body?",
+            options: ["కడుపు | Stomach", "నోరు | Mouth", "చిన్న ప్రేగు | Small intestine", "అన్నవాహిక | Esophagus"],
+            correct: 1
+        },
+        {
+            q: "రక్తాన్ని శుద్ధి చేసే అవయవం ఏది? | Which organ purifies the blood?",
+            options: ["గుండె | Heart", "ఊపిరితిత్తులు | Lungs", "మూత్రపిండాలు | Kidneys", "కాలేయం | Liver"],
+            correct: 2
+        },
+        {
+            q: "శరీరంలో ఆక్సిజన్‌ను మోసుకెళ్లే రక్త కణాలు ఏవి? | Which blood cells carry oxygen in the body?",
+            options: ["తెల్ల రక్త కణాలు | WBC", "ఎర్ర రక్త కణాలు | RBC", "రక్త ఫలకికలు | Platelets", "ప్లాస్మా | Plasma"],
+            correct: 1
+        },
+        {
+            q: "మానవ శరీరంలో అతిపెద్ద అవయవం ఏది? | Which is the largest organ in the human body?",
+            options: ["కాలేయం | Liver", "చర్మం | Skin", "గుండె | Heart", "మెదడు | Brain"],
+            correct: 1
+        },
+        {
+            q: "రక్త ప్రసరణ వ్యవస్థను కనుగొన్న శాస్త్రవేత్త ఎవరు? | Who discovered the blood circulatory system?",
+            options: ["విలియం హార్వే | William Harvey", "లూయిస్ పాశ్చర్", "ఎడ్వర్డ్ జెన్నర్", "రోనాల్డ్ రాస్"],
+            correct: 0
+        },
+        {
+            q: "చిన్న పిల్లల పళ్ళ వరుసలో ఉండే పళ్ళ సంఖ్య ఎంత? | How many teeth are there in the temporary set (milk teeth) of children?",
+            options: ["20", "28", "32", "24"],
+            correct: 0
+        },
+        {
+            q: "మలేరియా వ్యాధి ఏ దోమ కుట్టడం వల్ల వ్యాపిస్తుంది? | Which mosquito bite causes Malaria?",
+            options: ["ఏడిస్ దోమ", "ఆడ అనాఫిలిస్ దోమ | Female Anopheles", "క్యూలెక్స్ దోమ", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "మన శరీరంలో ఎముకల సంఖ్య ఎంత? | How many bones are there in an adult human body?",
+            options: ["200", "206", "210", "300"],
+            correct: 1
+        },
+        {
+            q: "కంటి చూపు మెరుగుపడటానికి ఏ విటమిన్ అవసరం? | Which vitamin is essential for good eyesight?",
+            options: ["విటమిన్ C", "విటమిన్ D", "విటమిన్ A", "విటమిన్ K"],
+            correct: 2
+        },
+        {
+            q: "జీర్ణమైన ఆహారం రక్తంలోకి ఎక్కడ శోషించబడుతుంది? | Where is digested food absorbed into the blood?",
+            options: ["పెద్ద ప్రేగు", "చిన్న ప్రేగు | Small Intestine", "కడుపు", "కాలేయం"],
+            correct: 1
+        },
+        {
+            q: "రోగనిరోధక శక్తిని ఇచ్చే రక్త కణాలు ఏవి? | Which blood cells provide immunity?",
+            options: ["RBC", "తెల్ల రక్త కణాలు | WBC", "Platelets", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "గాలిలోని ఆక్సిజన్ రక్తంలోకి, రక్తంలోని CO2 గాలిలోకి ఎక్కడ మారుతాయి? | Where does the exchange of O2 and CO2 take place?",
+            options: ["గుండె", "శ్వాసనాళం", "వాయుగోళాలు (Alveoli) | Lungs", "ముక్కు"],
+            correct: 2
+        },
+        {
+            q: "ఆడ అనాఫిలిస్ దోమ మలేరియాను కలిగిస్తుందని కనుగొన్నందుకు నోబెల్ పొందిన వారు? | Who got the Nobel for discovering that female Anopheles causes malaria?",
+            options: ["రాబర్ట్ కోచ్", "రోనాల్డ్ రాస్ | Ronald Ross", "అలెగ్జాండర్ ఫ్లెమింగ్", "పాశ్చర్"],
+            correct: 1
+        },
+        {
+            q: "మన శరీరంలో ఆహారం నిల్వ ఉండే సంచి వంటి నిర్మాణం? | A bag-like structure in our body where food is stored?",
+            options: ["చిన్న ప్రేగు", "పెద్ద ప్రేగు", "జీర్ణాశయం | Stomach", "మూత్రాశయం"],
+            correct: 2
+        },
+        {
+            q: "రక్తం ఎరుపు రంగులో ఉండటానికి కారణం? | Reason for blood being red in color?",
+            options: ["మెగ్నీషియం", "క్లోరోఫిల్", "హీమోగ్లోబిన్ | Hemoglobin", "కాల్షియం"],
+            correct: 2
+        },
+        {
+            q: "స్టెతస్కోప్ ను కనుగొన్న శాస్త్రవేత్త? | Who invented the Stethoscope?",
+            options: ["రెనె లానెక్ | Rene Laennec", "ఎడిసన్", "గెలీలియో", "న్యూటన్"],
+            correct: 0
+        },
+        {
+            q: "పిల్లల్లో పోలియో నివారణకు ఇచ్చే చుక్కల మందును కనుగొన్నది? | Who discovered Oral Polio Vaccine?",
+            options: ["జోనాస్ సాక్", "ఆల్బర్ట్ సాబిన్ | Albert Sabin", "లూయిస్ పాశ్చర్", "జెన్నర్"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో ఏది జ్ఞానేంద్రియం కాదు? | Which of the following is NOT a sense organ?",
+            options: ["కన్ను", "ముక్కు", "దంతాలు | Teeth", "చర్మం"],
+            correct: 2
+        },
+        {
+            q: "మన శరీరంలో గట్టి భాగం ఏది? | Which is the hardest part of our body?",
+            options: ["ఎముక", "దంతాలపై ఎనామిల్ | Enamel on teeth", "గోర్లు", "వెన్నెముక"],
+            correct: 1
+        },
+        {
+            q: "శ్వాసక్రియలో మనం బయటకు వదిలే గాలిలో ఏ వాయువు అధికంగా ఉంటుంది? | Which gas is high in the air we exhale?",
+            options: ["ఆక్సిజన్", "కార్బన్ డయాక్సైడ్ | Carbon Dioxide", "నైట్రోజన్", "హీలియం"],
+            correct: 1
+        },
+        {
+            q: "రక్తపోటు (BP) ను కొలిచే పరికరం? | Instrument used to measure blood pressure?",
+            options: ["థర్మోమీటర్", "స్పిగ్మోమానోమీటర్ | Sphygmomanometer", "బారోమీటర్", "లాక్టోమీటర్"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో 'అంటువ్యాధి' (Communicable disease) ఏది? | Which of the following is a communicable disease?",
+            options: ["క్యాన్సర్", "జలుబు | Common Cold", "మధుమేహం (Diabetes)", "కీళ్ల నొప్పులు"],
+            correct: 1
+        },
+        {
+            q: "శరీరంలో దెబ్బ తగిలినప్పుడు రక్తం గడ్డకట్టడానికి తోడ్పడేవి? | What helps in blood clotting during an injury?",
+            options: ["RBC", "WBC", "రక్త ఫలకికలు | Platelets", "ప్లాస్మా"],
+            correct: 2
+        },
+        {
+            q: "ORS ద్రావణం దేని కోసం ఉపయోగిస్తారు? | Why is ORS solution used?",
+            options: ["జలుబు కోసం", "శరీరంలో నీటి శాతాన్ని (Dehydration) పెంచడానికి", "నిద్ర కోసం", "కంటి చూపు కోసం"],
+            correct: 1
+        },
+        {
+            q: "గుండె ఒక నిమిషానికి సుమారు ఎన్నిసార్లు కొట్టుకుంటుంది? | Approx. how many times does the heart beat per minute in an adult?",
+            options: ["60", "72", "80", "100"],
+            correct: 1
+        },
+        {
+            q: "కండరాలు ఎముకలతో దేని ద్వారా కలపబడి ఉంటాయి? | Muscles are attached to bones by?",
+            options: ["లిగమెంట్", "టెండాన్ | Tendon", "రక్తం", "చర్మం"],
+            correct: 1
+        },
+        {
+            q: "మన శరీరంలో విసర్జక వ్యవస్థ ప్రధాన భాగం? | The main part of the excretory system in our body?",
+            options: ["గుండె", "మూత్రపిండాలు | Kidneys", "మెదడు", "అన్నవాహిక"],
+            correct: 1
+        },
+        {
+            q: "ఎముకల ఆరోగ్యానికి అవసరమైన ఖనిజం ఏది? | Which mineral is essential for bone health?",
+            options: ["ఐరన్", "కాల్షియం | Calcium", "సోడియం", "పొటాషియం"],
+            correct: 1
+        },
+        {
+            q: "నడవడం, పరిగెత్తడం వంటి పనులను నియంత్రించే మెదడు భాగం? | Which part of the brain controls walking and running?",
+            options: ["పెద్ద మెదడు", "చిన్న మెదడు | Cerebellum", "మజ్జాముఖం", "వెన్నుపాము"],
+            correct: 1
+        },
+        {
+            q: "దోమలు గుడ్లు పెట్టకుండా ఉండాలంటే మనం ఏమి చేయాలి? (Application) | To prevent mosquitoes from laying eggs, what should we do?",
+            options: ["ఇంటి చుట్టూ నీరు నిల్వ ఉండకుండా చూడాలి", "ఎక్కువ చెట్లు నాటాలి", "కిటికీలు క్లోజ్ చేయాలి", "అన్నీ"],
+            correct: 0
+        }
+    ];
+
+    let timer;
+    let timeLeft = 1800;
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `Time Left: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            if (timeLeft <= 0) { clearInterval(timer); submitQuiz(); }
+        }, 1000);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        clearInterval(timer);
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'None' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = () => { renderQuestions(); startTimer(); };
+</script>
+</body>
+</html>
